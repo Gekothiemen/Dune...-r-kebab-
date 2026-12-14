@@ -610,6 +610,10 @@ PrefabInstance:
       value: Worm (1)
       objectReference: {fileID: 0}
     - target: {fileID: 5562239781598428155, guid: afdecbda797e46246932a3b76a127eb9, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 448622347}
+    - target: {fileID: 5562239781598428155, guid: afdecbda797e46246932a3b76a127eb9, type: 3}
       propertyPath: jumpDelay
       value: 1.8
       objectReference: {fileID: 0}
