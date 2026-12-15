@@ -23,12 +23,19 @@ public class Worm : MonoBehaviour, IKnifeDamageable
     [SerializeField] private float minPathStep = 0.01f;
     [SerializeField] private bool rotateSegmentsToPath = true;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip burstSound;
+    [SerializeField][Range(0f, 1f)] private float burstVolume = 1f;
+    [SerializeField] private bool playWhenHeadCrossesSurface = false;
+
     private readonly List<Vector3> pathPoints = new List<Vector3>();
 
     private Vector3 undergroundOrigin;
     private Vector2 velocity;
     private bool isJumping;
     private bool isWaitingToJump;
+    private bool hasPlayedBurstSoundThisJump;
     private float delayTimer;
     private float cooldownTimer;
 
@@ -36,6 +43,9 @@ public class Worm : MonoBehaviour, IKnifeDamageable
 
     private void Awake()
     {
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
+
         if (Head != null)
             undergroundOrigin = Head.position;
         else
@@ -78,8 +88,18 @@ public class Worm : MonoBehaviour, IKnifeDamageable
 
         if (isJumping)
         {
+            float previousY = Head.position.y;
+
             velocity.y += Physics2D.gravity.y * gravityScale * Time.fixedDeltaTime;
             Head.position += (Vector3)(velocity * Time.fixedDeltaTime);
+
+            if (playWhenHeadCrossesSurface &&
+                !hasPlayedBurstSoundThisJump &&
+                previousY < undergroundOrigin.y &&
+                Head.position.y >= undergroundOrigin.y)
+            {
+                PlayBurstSound();
+            }
 
             RecordPathPoint(Head.position);
 
@@ -113,6 +133,23 @@ public class Worm : MonoBehaviour, IKnifeDamageable
 
         velocity = new Vector2(directionX * jumpHorizontalSpeed, jumpUpSpeed);
         ResetPathToHead();
+
+        if (!playWhenHeadCrossesSurface)
+        {
+            PlayBurstSound();
+        }
+    }
+
+    private void PlayBurstSound()
+    {
+        if (hasPlayedBurstSoundThisJump)
+            return;
+
+        if (audioSource != null && burstSound != null)
+        {
+            audioSource.PlayOneShot(burstSound, burstVolume);
+            hasPlayedBurstSoundThisJump = true;
+        }
     }
 
     public void TakeDamage(int amount)
@@ -129,6 +166,7 @@ public class Worm : MonoBehaviour, IKnifeDamageable
     {
         isJumping = false;
         isWaitingToJump = false;
+        hasPlayedBurstSoundThisJump = false;
         cooldownTimer = breachCooldown;
         velocity = Vector2.zero;
 
