@@ -185,7 +185,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1985949925764416621}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3987bc679bcc72c43bb2c80ca841adb0, type: 3}
+  m_Script: {fileID: 11500000, guid: c838cb321d4087647a411eff08c17b12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Worm
   player: {fileID: 0}
