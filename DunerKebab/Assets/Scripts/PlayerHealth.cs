@@ -4,11 +4,8 @@ public class PlayerHealth : MonoBehaviour
 {
     [SerializeField, Min(1)] private int maxHealth = 3;
 
-    private float nextWormHitTime;
-
     public int MaxHealth => maxHealth;
-    public int CurrentHealth { get; private set; }
-    public event System.Action Died;
+    public int CurrentHealth;
 
     private void Awake()
     {
@@ -19,10 +16,9 @@ public class PlayerHealth : MonoBehaviour
     {
         Worm worm = collision.collider.GetComponentInParent<Worm>();
 
-        if (worm != null && worm.isActiveAndEnabled && Time.time >= nextWormHitTime)
+        if (worm != null && worm.isActiveAndEnabled)
         {
-            nextWormHitTime = Time.time + 0.75f;
-            TakeDamage(worm.Damage);
+            TakeDamage(1);
         }
     }
 
@@ -43,7 +39,7 @@ public class PlayerHealth : MonoBehaviour
             }
 
             gameObject.SetActive(false);
-            Died?.Invoke();
+            //yield return new WaitForSeconds(2f);
         }
         
     }

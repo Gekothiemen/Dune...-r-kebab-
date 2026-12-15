@@ -15,11 +15,6 @@ public class Worm : MonoBehaviour, IKnifeDamageable
     [SerializeField] private float gravityScale = 2.5f;
     [SerializeField] private float burrowDepthOffset = 3.5f;
 
-    [Header("Combat Settings")]
-    [SerializeField, Min(1)] private int damage = 3;
-
-    public int Damage => damage;
-
     private bool isDead;
 
     [Header("Worm Segments (Head first, Butt last)")]
