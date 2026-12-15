@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Worm : MonoBehaviour
+public class Worm : MonoBehaviour, IKnifeDamageable
 {
     [Header("Target & Detection")]
     [SerializeField] private Transform player;
@@ -14,6 +14,8 @@ public class Worm : MonoBehaviour
     [SerializeField] private float jumpHorizontalSpeed = 4f;
     [SerializeField] private float gravityScale = 2.5f;
     [SerializeField] private float burrowDepthOffset = 3.5f;
+
+    private bool isDead;
 
     [Header("Worm Segments (Head first, Butt last)")]
     [SerializeField] private List<Transform> segments = new List<Transform>();
@@ -71,7 +73,7 @@ public class Worm : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (Head == null)
+        if (Head == null || isDead)
             return;
 
         if (isJumping)
@@ -80,6 +82,7 @@ public class Worm : MonoBehaviour
             Head.position += (Vector3)(velocity * Time.fixedDeltaTime);
 
             RecordPathPoint(Head.position);
+
 
             if (rotateSegmentsToPath && velocity.sqrMagnitude > 0.01f)
             {
@@ -102,7 +105,6 @@ public class Worm : MonoBehaviour
             return;
 
         isJumping = true;
-
         float directionX = 1f;
         if (player != null)
             directionX = Mathf.Sign(player.position.x - Head.position.x);
@@ -111,6 +113,16 @@ public class Worm : MonoBehaviour
 
         velocity = new Vector2(directionX * jumpHorizontalSpeed, jumpUpSpeed);
         ResetPathToHead();
+    }
+
+    public void TakeDamage(int amount)
+    {
+        if (isDead || amount <= 0)
+            return;
+
+        isDead = true;
+        gameObject.SetActive(false);
+        Destroy(gameObject);
     }
 
     private void FinishJump()
