@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Thymen.unity
     guid: eafc1adfeba8f7a4796cc3735d3659d4
+  - enabled: 1
+    path: Assets/Scenes/Nio van loon.unity
+    guid: 62dbdddd19159064784822e610111c06
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
