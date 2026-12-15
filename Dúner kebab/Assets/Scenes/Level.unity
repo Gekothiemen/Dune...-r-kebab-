@@ -559,7 +559,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 149ab46d8f700c54ba597b2db5e435ea, type: 3}
   - {fileID: 8300000, guid: 149ab46d8f700c54ba597b2db5e435ea, type: 3}
   - {fileID: 8300000, guid: 149ab46d8f700c54ba597b2db5e435ea, type: 3}
-  volume: 0.75
+  volume: 0.238
   pitchRange: {x: 0.92, y: 1.08}
   stepInterval: 0.35
   minMoveSpeed: 0.1
@@ -1007,7 +1007,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: e0093087839961f4caa878098f7a11a9, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.894
   m_Pitch: 1
   Loop: 0
   Mute: 0
